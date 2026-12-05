@@ -34,7 +34,6 @@
       position: relative;
     }
 
-    /* 전체 1바퀴 도는 시간: 35s - 숫자가 작을수록 빨라짐 */
     .scroll-track {
       display: flex;
       flex-direction: column;
@@ -64,8 +63,13 @@
       border-radius: 12px;
       margin-bottom: 10px;
       paint-order: stroke fill;
-      -webkit-text-stroke: 3.5px #111111;
-      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+      -webkit-text-stroke: 1.5px #111111;
+      text-shadow:
+        -1.5px -1.5px 0 #111111,
+         1.5px -1.5px 0 #111111,
+        -1.5px  1.5px 0 #111111,
+         1.5px  1.5px 0 #111111,
+         0px    2.5px 2px rgba(0, 0, 0, 0.8);
     }
 
     .header.pink {
@@ -87,8 +91,13 @@
       font-weight: 400;
       line-height: 1.28;
       paint-order: stroke fill;
-      -webkit-text-stroke: 3.2px #111111;
-      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+      -webkit-text-stroke: 1.2px #111111;
+      text-shadow:
+        -1.5px -1.5px 0 #111111,
+         1.5px -1.5px 0 #111111,
+        -1.5px  1.5px 0 #111111,
+         1.5px  1.5px 0 #111111,
+         0px    2.5px 2px rgba(0, 0, 0, 0.8);
     }
 
     .row.pink-theme .num {
@@ -109,6 +118,7 @@
       text-align: center;
       font-size: 17px;
       -webkit-text-stroke: 0;
+      text-shadow: none;
       filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.9));
     }
 
