@@ -22,14 +22,14 @@
     }
 
     .wrapper {
-      width: 340px;
+      width: 420px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
     .scroll-viewport {
-      height: 600px;
+      height: 620px;
       overflow: hidden;
       position: relative;
     }
@@ -51,17 +51,22 @@
     }
 
     .section {
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
+    /* 배너 배경을 글씨에 맞춰 슬림하게 축소 */
     .header {
+      width: fit-content;
+      min-width: 170px;
+      max-width: 100%;
+      margin: 0 auto 10px auto;
       text-align: center;
-      font-size: 24px;
+      font-size: 31px;
       font-weight: 400;
       color: #ffffff;
-      padding: 6px 12px;
-      border-radius: 12px;
-      margin-bottom: 10px;
+      padding: 3px 12px;
+      border-radius: 10px;
+      line-height: 1.18;
       text-shadow:
         -2px -2px 0 #111111,
          0px -2px 0 #111111,
@@ -87,9 +92,9 @@
     .row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 3px 6px;
-      font-size: 22px;
+      gap: 10px;
+      padding: 4px 6px;
+      font-size: 30px;
       font-weight: 400;
       line-height: 1.28;
       text-shadow:
@@ -118,15 +123,15 @@
     }
 
     .icon {
-      flex: 0 0 24px;
+      flex: 0 0 30px;
       text-align: center;
-      font-size: 17px;
+      font-size: 22px;
       text-shadow: none;
       filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.9));
     }
 
     .num {
-      flex: 0 0 46px;
+      flex: 0 0 60px;
       text-align: left;
     }
 
