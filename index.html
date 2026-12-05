@@ -188,7 +188,7 @@
 
     const FIXED_SECTIONS = [
       {
-        title: "룰렛",
+        title: "룰렛 (고정)",
         theme: "pink",
         icon: "🧡",
         items: [
@@ -242,10 +242,9 @@
 
     fixedBox.appendChild(buildContent(FIXED_SECTIONS));
 
-    // 초당 이동 픽셀 기준 무한 스크롤
     let offset = 0;
     let lastTime = null;
-    const pxPerSec = 12; // 1초에 올라가는 픽셀 수 (더 느리게: 6~10, 더 빠르게: 18~25)
+    const pxPerSec = 5; // 1초에 5픽셀씩 천천히 이동
 
     function animate(timestamp) {
       if (lastTime === null) {
