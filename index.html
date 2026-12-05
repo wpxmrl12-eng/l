@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>초희 리스트 오버레이</title>
+  <!-- 사진과 유사한 두껍고 둥근 한글 웹폰트 (주아체 / 도현체) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&display=swap" rel="stylesheet" />
@@ -28,8 +29,9 @@
       gap: 14px;
     }
 
+    /* 자동 스크롤 뷰포트 (위로만 무한 롤링) */
     .scroll-viewport {
-      height: 600px;
+      height: 600px; /* 화면 세로 길이에 맞춰 조절하세요 */
       overflow: hidden;
       position: relative;
     }
@@ -44,6 +46,7 @@
       margin-bottom: 18px;
     }
 
+    /* 헤더 배너 */
     .header {
       text-align: center;
       font-size: 24px;
@@ -67,6 +70,7 @@
       border: 2px solid #2b7ec2;
     }
 
+    /* 항목 줄 (하트 -> 숫자 -> 시그명 순서) */
     .row {
       display: flex;
       align-items: center;
@@ -97,6 +101,7 @@
       flex: 0 0 24px;
       text-align: center;
       font-size: 17px;
+      /* 이모지 외곽선 뭉개짐 방지 */
       -webkit-text-stroke: 0;
       filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.9));
     }
@@ -106,6 +111,7 @@
       text-align: left;
     }
 
+    /* 고정 영역 (룰렛) */
     .fixed-area {
       flex: 0 0 auto;
     }
@@ -120,6 +126,7 @@
   </div>
 
   <script>
+    // 위로만 계속 올라가는 구간
     const SCROLL_SECTIONS = [
       {
         title: "초희시그",
@@ -186,9 +193,10 @@
       }
     ];
 
+    // 아래에 고정되는 구간
     const FIXED_SECTIONS = [
       {
-        title: "룰렛",
+        title: "룰렛 (고정)",
         theme: "pink",
         icon: "🧡",
         items: [
@@ -231,6 +239,7 @@
     const track = document.getElementById("track");
     const fixedBox = document.getElementById("fixedBox");
 
+    // 끊김 없는 무한 루프를 위해 동일한 리스트 2세트를 이어 붙임
     const set1 = document.createElement("div");
     set1.appendChild(buildContent(SCROLL_SECTIONS));
 
@@ -240,26 +249,21 @@
     track.appendChild(set1);
     track.appendChild(set2);
 
+    // 고정 영역 렌더링
     fixedBox.appendChild(buildContent(FIXED_SECTIONS));
 
+    // 위로만 일정 속도로 무한 스크롤
     let offset = 0;
-    let lastTime = null;
-    const pxPerSec = 14; // 속도 조절 (숫자가 작을수록 느림)
+    const speed = 0.55; // 속도 조절 (숫자를 키우면 빨라지고 줄이면 느려짐)
 
-    function animate(timestamp) {
-      if (lastTime === null) {
-        lastTime = timestamp;
-      }
-      const deltaSec = (timestamp - lastTime) / 1000;
-      lastTime = timestamp;
-
+    function animate() {
       const singleHeight = set1.offsetHeight;
       if (singleHeight > 0) {
-        offset += pxPerSec * deltaSec;
+        offset += speed;
         if (offset >= singleHeight) {
           offset -= singleHeight;
         }
-        track.style.transform = `translate3d(0, -${offset}px, 0)`;
+        track.style.transform = `translateY(-${offset}px)`;
       }
       requestAnimationFrame(animate);
     }
