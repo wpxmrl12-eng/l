@@ -15,17 +15,17 @@
 
     body {
       margin: 0;
-      padding: 10px;
+      padding: 6px;
       background: transparent;
       font-family: "Jua", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.1px;
     }
 
     .wrapper {
-      width: 260px;
+      width: 150px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
     }
 
     .scroll-viewport {
@@ -51,60 +51,60 @@
     }
 
     .section {
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     .header {
       display: block;
-      width: 155px;
-      margin: 0 0 6px 0;
+      width: 90px;
+      margin: 0 0 4px 0;
       text-align: center;
-      font-size: 15px;
+      font-size: 9px;
       font-weight: 400;
       color: #ffffff;
-      padding: 2px 10px;
-      border-radius: 8px;
-      line-height: 1.2;
+      padding: 1px 5px;
+      border-radius: 5px;
+      line-height: 1.15;
       text-shadow:
-        -1.2px -1.2px 0 #111111,
-         0px   -1.2px 0 #111111,
-         1.2px -1.2px 0 #111111,
-        -1.2px  0px   0 #111111,
-         1.2px  0px   0 #111111,
-        -1.2px  1.2px 0 #111111,
-         0px    1.2px 0 #111111,
-         1.2px  1.2px 0 #111111,
-         0px    1.5px 2px rgba(0, 0, 0, 0.85);
+        -0.8px -0.8px 0 #111111,
+         0px   -0.8px 0 #111111,
+         0.8px -0.8px 0 #111111,
+        -0.8px  0px   0 #111111,
+         0.8px  0px   0 #111111,
+        -0.8px  0.8px 0 #111111,
+         0px    0.8px 0 #111111,
+         0.8px  0.8px 0 #111111,
+         0px    1px   1px rgba(0, 0, 0, 0.85);
     }
 
     .header.pink {
       background: #f49ac1;
-      border: 1.5px solid #c96b94;
+      border: 1px solid #c96b94;
     }
 
     .header.blue {
       background: #67b7f7;
-      border: 1.5px solid #2b7ec2;
+      border: 1px solid #2b7ec2;
     }
 
     .row {
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 1.5px 4px;
-      font-size: 14px;
+      gap: 3px;
+      padding: 1px 2px;
+      font-size: 8px;
       font-weight: 400;
-      line-height: 1.22;
+      line-height: 1.2;
       text-shadow:
-        -1.2px -1.2px 0 #111111,
-         0px   -1.2px 0 #111111,
-         1.2px -1.2px 0 #111111,
-        -1.2px  0px   0 #111111,
-         1.2px  0px   0 #111111,
-        -1.2px  1.2px 0 #111111,
-         0px    1.2px 0 #111111,
-         1.2px  1.2px 0 #111111,
-         0px    1.5px 2px rgba(0, 0, 0, 0.85);
+        -0.8px -0.8px 0 #111111,
+         0px   -0.8px 0 #111111,
+         0.8px -0.8px 0 #111111,
+        -0.8px  0px   0 #111111,
+         0.8px  0px   0 #111111,
+        -0.8px  0.8px 0 #111111,
+         0px    0.8px 0 #111111,
+         0.8px  0.8px 0 #111111,
+         0px    1px   1px rgba(0, 0, 0, 0.85);
     }
 
     .row.pink-theme .num {
@@ -112,4 +112,162 @@
     }
 
     .row.blue-theme .num {
-      color: #7ee
+      color: #7ee8ff;
+    }
+
+    .label {
+      color: #ffffff;
+      word-break: keep-all;
+    }
+
+    .icon {
+      flex: 0 0 11px;
+      text-align: center;
+      font-size: 7px;
+      text-shadow: none;
+      filter: drop-shadow(0 0.5px 0.5px rgba(0, 0, 0, 0.9));
+    }
+
+    .num {
+      flex: 0 0 18px;
+      text-align: left;
+    }
+
+    .fixed-area {
+      flex: 0 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div id="viewport" class="scroll-viewport">
+      <div id="track" class="scroll-track"></div>
+    </div>
+    <div id="fixedBox" class="fixed-area"></div>
+  </div>
+
+  <script>
+    const SCROLL_SECTIONS = [
+      {
+        title: "초희의 시그",
+        theme: "pink",
+        icon: "❤️",
+        items: [
+          [65, "마티니"],
+          [67, "삐끼삐끼"],
+          [68, "이멀전쉬"],
+          [73, "바라밤"],
+          [84, "버터컵"],
+          [85, "띵띵땅땅"],
+          [89, "솜사탕"],
+          [90, "핫해"],
+          [91, "슈퍼그럼요"],
+          [92, "섹시토끼"],
+          [93, "아로아로"],
+          [95, "예쁜게죄"],
+          [96, "체온"],
+          [99, "벌룬인러브"],
+          [100, "푸키"],
+          [101, "퍼펙트나잇"],
+          [102, "매니악"],
+          [103, "넘버나인"],
+          [104, "퀸카"],
+          [105, "난예술이야"],
+          [107, "스마트"],
+          [108, "제로투"],
+          [118, "색소폰매직"],
+          [121, "핑크레이디"],
+          [122, "비유어캣"],
+          [123, "다이스키"],
+          [124, "이쿠요"],
+          [125, "여우"],
+          [126, "간바레센빠이"],
+          [127, "홀덥"],
+          [128, "L.S.D"],
+          [129, "터미널"],
+          [131, "코카인"],
+          [133, "엉큰녀"],
+          [134, "아헤가오"],
+          [135, "우유"],
+          [141, "바우치"],
+          [142, "젖젖"],
+          [143, "모또하야쿠"]
+        ]
+      },
+      {
+        title: "운동/벌칙",
+        theme: "blue",
+        icon: "🩵",
+        items: [
+          [71, "닭비트"],
+          [75, "스키"],
+          [76, "슈퍼맨"],
+          [94, "콩나물"],
+          [88, "역도"],
+          [119, "아령역도"],
+          [106, "앙카존"],
+          [108, "제로투"],
+          [110, "뿌에뿌에"],
+          [180, "드라군"]
+        ]
+      }
+    ];
+
+    const FIXED_SECTIONS = [
+      {
+        title: "룰렛",
+        theme: "pink",
+        icon: "🧡",
+        items: [
+          [25, "치킨룰렛"],
+          [44, "운동룰렛"],
+          [55, "히든미션룰렛"]
+        ]
+      }
+    ];
+
+    function buildContent(sections) {
+      const fragment = document.createDocumentFragment();
+
+      sections.forEach((sec) => {
+        const secEl = document.createElement("div");
+        secEl.className = "section";
+
+        const headerEl = document.createElement("div");
+        headerEl.className = `header ${sec.theme}`;
+        headerEl.textContent = sec.title;
+        secEl.appendChild(headerEl);
+
+        sec.items.forEach(([num, label]) => {
+          const rowEl = document.createElement("div");
+          rowEl.className = `row ${sec.theme}-theme`;
+          rowEl.innerHTML = `
+            <span class="icon">${sec.icon}</span>
+            <span class="num">${num}</span>
+            <span class="label">${label}</span>
+          `;
+          secEl.appendChild(rowEl);
+        });
+
+        fragment.appendChild(secEl);
+      });
+
+      return fragment;
+    }
+
+    const track = document.getElementById("track");
+    const fixedBox = document.getElementById("fixedBox");
+
+    const set1 = document.createElement("div");
+    set1.appendChild(buildContent(SCROLL_SECTIONS));
+
+    const set2 = document.createElement("div");
+    set2.appendChild(buildContent(SCROLL_SECTIONS));
+
+    track.appendChild(set1);
+    track.appendChild(set2);
+
+    fixedBox.appendChild(buildContent(FIXED_SECTIONS));
+  </script>
+</body>
+</html>
