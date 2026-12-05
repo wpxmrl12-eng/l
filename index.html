@@ -34,10 +34,21 @@
       position: relative;
     }
 
+    /* 전체 1바퀴 도는 시간: 360s(6분) - 엄청 천천히 올라감 */
     .scroll-track {
       display: flex;
       flex-direction: column;
       will-change: transform;
+      animation: scrollUp 360s linear infinite;
+    }
+
+    @keyframes scrollUp {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(0, -50%, 0);
+      }
     }
 
     .section {
@@ -241,30 +252,6 @@
     track.appendChild(set2);
 
     fixedBox.appendChild(buildContent(FIXED_SECTIONS));
-
-    let offset = 0;
-    let lastTime = null;
-    const pxPerSec = 5; // 1초에 5픽셀씩 천천히 이동
-
-    function animate(timestamp) {
-      if (lastTime === null) {
-        lastTime = timestamp;
-      }
-      const deltaSec = Math.min((timestamp - lastTime) / 1000, 0.1);
-      lastTime = timestamp;
-
-      const singleHeight = set1.offsetHeight;
-      if (singleHeight > 0) {
-        offset += pxPerSec * deltaSec;
-        if (offset >= singleHeight) {
-          offset -= singleHeight;
-        }
-        track.style.transform = `translate3d(0, -${offset}px, 0)`;
-      }
-      requestAnimationFrame(animate);
-    }
-
-    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
