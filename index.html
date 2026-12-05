@@ -2,10 +2,269 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <title>테스트</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초희 리스트 오버레이</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      background: transparent;
+      font-family: "Jua", "Do Hyeon", "Malgun Gothic", sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    .wrapper {
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scroll-viewport {
+      height: 600px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .scroll-track {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .section {
+      margin-bottom: 18px;
+    }
+
+    .header {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 400;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 3.5px #111111;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+    }
+
+    .header.pink {
+      background: #f49ac1;
+      border: 2px solid #c96b94;
+    }
+
+    .header.blue {
+      background: #67b7f7;
+      border: 2px solid #2b7ec2;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 6px;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.28;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 3.2px #111111;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+    }
+
+    .row.pink-theme .num {
+      color: #ff9ec7;
+    }
+
+    .row.blue-theme .num {
+      color: #7ee8ff;
+    }
+
+    .label {
+      color: #ffffff;
+      word-break: keep-all;
+    }
+
+    .icon {
+      flex: 0 0 24px;
+      text-align: center;
+      font-size: 17px;
+      -webkit-text-stroke: 0;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.9));
+    }
+
+    .num {
+      flex: 0 0 46px;
+      text-align: left;
+    }
+
+    .fixed-area {
+      flex: 0 0 auto;
+    }
+  </style>
 </head>
 <body>
-  <h1>초희시그 테스트</h1>
-  <p>65 마티니</p>
+  <div class="wrapper">
+    <div id="viewport" class="scroll-viewport">
+      <div id="track" class="scroll-track"></div>
+    </div>
+    <div id="fixedBox" class="fixed-area"></div>
+  </div>
+
+  <script>
+    const SCROLL_SECTIONS = [
+      {
+        title: "초희시그",
+        theme: "pink",
+        icon: "❤️",
+        items: [
+          [65, "마티니"],
+          [67, "삐끼삐끼"],
+          [68, "이멀전쉬"],
+          [73, "바라밤"],
+          [84, "버터컵"],
+          [85, "띵띵땅땅"],
+          [89, "솜사탕"],
+          [90, "핫해"],
+          [91, "슈퍼그럼요"],
+          [92, "섹시토끼"],
+          [93, "아로아로"],
+          [95, "예쁜게죄"],
+          [96, "체온"],
+          [99, "벌룬인러브"],
+          [100, "푸키"],
+          [101, "퍼펙트나잇"],
+          [102, "매니악"],
+          [103, "넘버나인"],
+          [104, "퀸카"],
+          [105, "난예술이야"],
+          [107, "스마트"],
+          [108, "제로투"],
+          [118, "색소폰매직"],
+          [121, "핑크레이디"],
+          [122, "비유어캣"],
+          [123, "다이스키"],
+          [124, "이쿠요"],
+          [125, "여우"],
+          [126, "간바레센빠이"],
+          [127, "홀덥"],
+          [128, "L.S.D"],
+          [129, "터미널"],
+          [131, "코카인"],
+          [133, "엉큰녀"],
+          [134, "아헤가오"],
+          [135, "우유"],
+          [141, "바우치"],
+          [142, "젖젖"],
+          [143, "모또하야쿠"]
+        ]
+      },
+      {
+        title: "운동/벌칙",
+        theme: "blue",
+        icon: "🩵",
+        items: [
+          [71, "닭비트"],
+          [75, "스키"],
+          [76, "슈퍼맨"],
+          [94, "콩나물"],
+          [88, "역도"],
+          [119, "아령역도"],
+          [106, "앙카존"],
+          [108, "제로투"],
+          [110, "뿌에뿌에"],
+          [180, "드라군"]
+        ]
+      }
+    ];
+
+    const FIXED_SECTIONS = [
+      {
+        title: "룰렛 (고정)",
+        theme: "pink",
+        icon: "🧡",
+        items: [
+          [25, "치킨룰렛"],
+          [44, "운동룰렛"],
+          [55, "히든미션룰렛"]
+        ]
+      }
+    ];
+
+    function buildContent(sections) {
+      const fragment = document.createDocumentFragment();
+
+      sections.forEach((sec) => {
+        const secEl = document.createElement("div");
+        secEl.className = "section";
+
+        const headerEl = document.createElement("div");
+        headerEl.className = `header ${sec.theme}`;
+        headerEl.textContent = sec.title;
+        secEl.appendChild(headerEl);
+
+        sec.items.forEach(([num, label]) => {
+          const rowEl = document.createElement("div");
+          rowEl.className = `row ${sec.theme}-theme`;
+          rowEl.innerHTML = `
+            <span class="icon">${sec.icon}</span>
+            <span class="num">${num}</span>
+            <span class="label">${label}</span>
+          `;
+          secEl.appendChild(rowEl);
+        });
+
+        fragment.appendChild(secEl);
+      });
+
+      return fragment;
+    }
+
+    const track = document.getElementById("track");
+    const fixedBox = document.getElementById("fixedBox");
+
+    const set1 = document.createElement("div");
+    set1.appendChild(buildContent(SCROLL_SECTIONS));
+
+    const set2 = document.createElement("div");
+    set2.appendChild(buildContent(SCROLL_SECTIONS));
+
+    track.appendChild(set1);
+    track.appendChild(set2);
+
+    fixedBox.appendChild(buildContent(FIXED_SECTIONS));
+
+    let offset = 0;
+    let lastTime = null;
+    const pxPerSec = 14; // 속도 조절 (숫자가 작을수록 느림)
+
+    function animate(timestamp) {
+      if (lastTime === null) {
+        lastTime = timestamp;
+      }
+      const deltaSec = (timestamp - lastTime) / 1000;
+      lastTime = timestamp;
+
+      const singleHeight = set1.offsetHeight;
+      if (singleHeight > 0) {
+        offset += pxPerSec * deltaSec;
+        if (offset >= singleHeight) {
+          offset -= singleHeight;
+        }
+        track.style.transform = `translate3d(0, -${offset}px, 0)`;
+      }
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  </script>
 </body>
 </html>
