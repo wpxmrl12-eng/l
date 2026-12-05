@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초희 리스트 오버레이</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      background: transparent;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+
+    .wrapper {
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 자동 스크롤 영역 (초희시그 + 운동/벌칙) */
+    .scroll-area {
+      max-height: 620px; /* 화면 세로 길이에 맞게 조절하세요 */
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 4px;
+    }
+
+    .scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 999px;
+    }
+
+    .section {
+      margin-bottom: 18px;
+    }
+
+    /* 헤더 배너 */
+    .header {
+      text-align: center;
+      font-size: 23px;
+      font-weight: 900;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      -webkit-text-stroke: 1.4px #111111;
+      text-shadow: 0 2px 0 #111111;
+    }
+
+    .header.pink {
+      background: #f49ac1;
+      border: 2px solid #c96b94;
+    }
+
+    .header.blue {
+      background: #67b7f7;
+      border: 2px solid #2b7ec2;
+    }
+
+    /* 항목 줄 */
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 6px;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.25;
+      -webkit-text-stroke: 1.2px #111111;
+      text-shadow: 0 2px 0 #111111;
+    }
+
+    .row.pink-theme .icon,
+    .row.pink-theme .num {
+      color: #ff6fa8;
+    }
+
+    .row.blue-theme .icon,
+    .row.blue-theme .num {
+      color: #7ee8ff;
+    }
+
+    .label {
+      color: #ffffff;
+      word-break: keep-all;
+    }
+
+    .icon {
+      flex: 0 0 auto;
+      font-size: 18px;
+    }
+
+    .num {
+      flex: 0 0 48px;
+      text-align: right;
+    }
+
+    /* 고정 영역 (룰렛) */
+    .fixed-area {
+      flex: 0 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div id="scrollBox" class="scroll-area"></div>
+    <div id="fixedBox" class="fixed-area"></div>
+  </div>
+
+  <script>
+    // 자동 스크롤 되는 구간
+    const SCROLL_SECTIONS = [
+      {
+        title: "초희시그",
+        theme: "pink",
+        icon: "💖",
+        items: [
+          [65, "마티니"],
+          [67, "삐끼삐끼"],
+          [68, "이멀전쉬"],
+          [73, "바라밤"],
+          [84, "버터컵"],
+          [85, "띵띵땅땅"],
+          [89, "솜사탕"],
+          [90, "핫해"],
+          [91, "슈퍼그럼요"],
+          [92, "섹시토끼"],
+          [93, "아로아로"],
+          [95, "예쁜게죄"],
+          [96, "체온"],
+          [99, "벌룬인러브"],
+          [100, "푸키"],
+          [101, "퍼펙트나잇"],
+          [102, "매니악"],
+          [103, "넘버나인"],
+          [104, "퀸카"],
+          [105, "난예술이야"],
+          [107, "스마트"],
+          [108, "제로투"],
+          [118, "색소폰매직"],
+          [121, "핑크레이디"],
+          [122, "비유어캣"],
+          [123, "다이스키"],
+          [124, "이쿠요"],
+          [125, "여우"],
+          [126, "간바레센빠이"],
+          [127, "홀덥"],
+          [128, "l.s.d"],
+          [129, "터미널"],
+          [131, "코카인"],
+          [133, "엉큰녀"],
+          [134, "아헤가오"],
+          [135, "우유"],
+          [141, "바우치"],
+          [142, "젖젖"],
+          [143, "모또하야쿠"]
+        ]
+      },
+      {
+        title: "운동/벌칙",
+        theme: "blue",
+        icon: "🧡",
+        items: [
+          [71, "닭비트"],
+          [75, "스키"],
+          [76, "슈퍼맨"],
+          [94, "콩나물"],
+          [88, "역도"],
+          [119, "아령역도"],
+          [106, "앙카존"],
+          [108, "제로투"],
+          [110, "뿌에뿌에"],
+          [180, "드라군"]
+        ]
+      }
+    ];
+
+    // 아래에 고정되는 구간
+    const FIXED_SECTIONS = [
+      {
+        title: "룰렛 (고정)",
+        theme: "pink",
+        icon: "🧡",
+        items: [
+          [25, "치킨룰렛"],
+          [44, "운동룰렛"],
+          [55, "히든미션룰렛"]
+        ]
+      }
+    ];
+
+    function renderSections(sections, targetEl) {
+      sections.forEach((sec) => {
+        const secEl = document.createElement("div");
+        secEl.className = "section";
+
+        const headerEl = document.createElement("div");
+        headerEl.className = `header ${sec.theme}`;
+        headerEl.textContent = sec.title;
+        secEl.appendChild(headerEl);
+
+        sec.items.forEach(([num, label]) => {
+          const rowEl = document.createElement("div");
+          rowEl.className = `row ${sec.theme}-theme`;
+          rowEl.innerHTML = `
+            <span class="num">${num}</span>
+            <span class="icon">${sec.icon}</span>
+            <span class="label">${label}</span>
+          `;
+          secEl.appendChild(rowEl);
+        });
+
+        targetEl.appendChild(secEl);
+      });
+    }
+
+    const scrollBox = document.getElementById("scrollBox");
+    const fixedBox = document.getElementById("fixedBox");
+
+    renderSections(SCROLL_SECTIONS, scrollBox);
+    renderSections(FIXED_SECTIONS, fixedBox);
+
+    // 자동 스크롤 (위 <-> 아래 왕복)
+    let direction = 1;
+    let pauseTimer = 0;
+
+    setInterval(() => {
+      if (scrollBox.scrollHeight <= scrollBox.clientHeight) return;
+
+      if (pauseTimer > 0) {
+        pauseTimer--;
+        return;
+      }
+
+      scrollBox.scrollTop += direction * 1; // 스크롤 속도 (1이 부드러운 편)
+
+      if (scrollBox.scrollTop + scrollBox.clientHeight >= scrollBox.scrollHeight - 1) {
+        direction = -1;
+        pauseTimer = 45; // 끝에서 잠깐 멈춤
+      } else if (scrollBox.scrollTop <= 0) {
+        direction = 1;
+        pauseTimer = 45; // 맨 위에서 잠깐 멈춤
+      }
+    }, 35);
+  </script>
+</body>
+</html>
