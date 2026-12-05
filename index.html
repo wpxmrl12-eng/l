@@ -34,12 +34,12 @@
       position: relative;
     }
 
-    /* 전체 1바퀴 도는 시간: 360s(6분) - 엄청 천천히 올라감 */
+    /* 전체 1바퀴 도는 시간: 35s - 숫자가 작을수록 빨라짐 */
     .scroll-track {
       display: flex;
       flex-direction: column;
       will-change: transform;
-      animation: scrollUp 360s linear infinite;
+      animation: scrollUp 35s linear infinite;
     }
 
     @keyframes scrollUp {
