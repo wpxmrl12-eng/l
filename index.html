@@ -252,20 +252,30 @@
     // 고정 영역 렌더링
     fixedBox.appendChild(buildContent(FIXED_SECTIONS));
 
-    // 위로만 일정 속도로 무한 스크롤
+// 위로만 일정 속도로 무한 스크롤 (초당 이동 픽셀 기준)
     let offset = 0;
-    const speed = 0.01; // 속도 조절 (숫자를 키우면 빨라지고 줄이면 느려짐)
+    let lastTime = null;
+    const pxPerSec = 18; // 초당 올라가는 픽셀 수 (더 느리게: 8~12, 더 빠르게: 25~35)
 
-    function animate() {
+    function animate(timestamp) {
+      if (lastTime === null) {
+        lastTime = timestamp;
+      }
+      const deltaSec = (timestamp - lastTime) / 1000;
+      lastTime = timestamp;
+
       const singleHeight = set1.offsetHeight;
       if (singleHeight > 0) {
-        offset += speed;
+        offset += pxPerSec * deltaSec;
         if (offset >= singleHeight) {
           offset -= singleHeight;
         }
-        track.style.transform = `translateY(-${offset}px)`;
+        track.style.transform = `translate3d(0, -${offset}px, 0)`;
       }
       requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
     }
 
     requestAnimationFrame(animate);
