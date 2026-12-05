@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>초희 리스트 오버레이</title>
+  <!-- 사진과 유사한 두껍고 둥근 한글 웹폰트 (주아체 / 도현체) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&display=swap" rel="stylesheet" />
+
   <style>
     * {
       box-sizing: border-box;
@@ -13,7 +18,8 @@
       margin: 0;
       padding: 14px;
       background: transparent;
-      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-family: "Jua", "Do Hyeon", "Malgun Gothic", sans-serif;
+      letter-spacing: 0.3px;
     }
 
     .wrapper {
@@ -23,20 +29,17 @@
       gap: 14px;
     }
 
-    /* 자동 스크롤 영역 (초희시그 + 운동/벌칙) */
-    .scroll-area {
-      max-height: 620px; /* 화면 세로 길이에 맞게 조절하세요 */
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding-right: 4px;
+    /* 자동 스크롤 뷰포트 (위로만 무한 롤링) */
+    .scroll-viewport {
+      height: 600px; /* 화면 세로 길이에 맞춰 조절하세요 */
+      overflow: hidden;
+      position: relative;
     }
 
-    .scroll-area::-webkit-scrollbar {
-      width: 4px;
-    }
-    .scroll-area::-webkit-scrollbar-thumb {
-      background: rgba(0, 0, 0, 0.2);
-      border-radius: 999px;
+    .scroll-track {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
     }
 
     .section {
@@ -46,14 +49,15 @@
     /* 헤더 배너 */
     .header {
       text-align: center;
-      font-size: 23px;
-      font-weight: 900;
+      font-size: 24px;
+      font-weight: 400;
       color: #ffffff;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 12px;
-      margin-bottom: 8px;
-      -webkit-text-stroke: 1.4px #111111;
-      text-shadow: 0 2px 0 #111111;
+      margin-bottom: 10px;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 3.5px #111111;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
     }
 
     .header.pink {
@@ -66,25 +70,24 @@
       border: 2px solid #2b7ec2;
     }
 
-    /* 항목 줄 */
+    /* 항목 줄 (하트 -> 숫자 -> 시그명 순서) */
     .row {
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 3px 6px;
-      font-size: 21px;
-      font-weight: 900;
-      line-height: 1.25;
-      -webkit-text-stroke: 1.2px #111111;
-      text-shadow: 0 2px 0 #111111;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.28;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 3.2px #111111;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
     }
 
-    .row.pink-theme .icon,
     .row.pink-theme .num {
-      color: #ff6fa8;
+      color: #ff9ec7;
     }
 
-    .row.blue-theme .icon,
     .row.blue-theme .num {
       color: #7ee8ff;
     }
@@ -95,13 +98,17 @@
     }
 
     .icon {
-      flex: 0 0 auto;
-      font-size: 18px;
+      flex: 0 0 24px;
+      text-align: center;
+      font-size: 17px;
+      /* 이모지 외곽선 뭉개짐 방지 */
+      -webkit-text-stroke: 0;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.9));
     }
 
     .num {
-      flex: 0 0 48px;
-      text-align: right;
+      flex: 0 0 46px;
+      text-align: left;
     }
 
     /* 고정 영역 (룰렛) */
@@ -112,17 +119,19 @@
 </head>
 <body>
   <div class="wrapper">
-    <div id="scrollBox" class="scroll-area"></div>
+    <div id="viewport" class="scroll-viewport">
+      <div id="track" class="scroll-track"></div>
+    </div>
     <div id="fixedBox" class="fixed-area"></div>
   </div>
 
   <script>
-    // 자동 스크롤 되는 구간
+    // 위로만 계속 올라가는 구간
     const SCROLL_SECTIONS = [
       {
         title: "초희시그",
         theme: "pink",
-        icon: "💖",
+        icon: "❤️",
         items: [
           [65, "마티니"],
           [67, "삐끼삐끼"],
@@ -154,7 +163,7 @@
           [125, "여우"],
           [126, "간바레센빠이"],
           [127, "홀덥"],
-          [128, "l.s.d"],
+          [128, "L.S.D"],
           [129, "터미널"],
           [131, "코카인"],
           [133, "엉큰녀"],
@@ -168,7 +177,7 @@
       {
         title: "운동/벌칙",
         theme: "blue",
-        icon: "🧡",
+        icon: "🩵",
         items: [
           [71, "닭비트"],
           [75, "스키"],
@@ -187,7 +196,7 @@
     // 아래에 고정되는 구간
     const FIXED_SECTIONS = [
       {
-        title: "룰렛 (고정)",
+        title: "룰렛",
         theme: "pink",
         icon: "🧡",
         items: [
@@ -198,7 +207,9 @@
       }
     ];
 
-    function renderSections(sections, targetEl) {
+    function buildContent(sections) {
+      const fragment = document.createDocumentFragment();
+
       sections.forEach((sec) => {
         const secEl = document.createElement("div");
         secEl.className = "section";
@@ -212,45 +223,52 @@
           const rowEl = document.createElement("div");
           rowEl.className = `row ${sec.theme}-theme`;
           rowEl.innerHTML = `
-            <span class="num">${num}</span>
             <span class="icon">${sec.icon}</span>
+            <span class="num">${num}</span>
             <span class="label">${label}</span>
           `;
           secEl.appendChild(rowEl);
         });
 
-        targetEl.appendChild(secEl);
+        fragment.appendChild(secEl);
       });
+
+      return fragment;
     }
 
-    const scrollBox = document.getElementById("scrollBox");
+    const track = document.getElementById("track");
     const fixedBox = document.getElementById("fixedBox");
 
-    renderSections(SCROLL_SECTIONS, scrollBox);
-    renderSections(FIXED_SECTIONS, fixedBox);
+    // 끊김 없는 무한 루프를 위해 동일한 리스트 2세트를 이어 붙임
+    const set1 = document.createElement("div");
+    set1.appendChild(buildContent(SCROLL_SECTIONS));
 
-    // 자동 스크롤 (위 <-> 아래 왕복)
-    let direction = 1;
-    let pauseTimer = 0;
+    const set2 = document.createElement("div");
+    set2.appendChild(buildContent(SCROLL_SECTIONS));
 
-    setInterval(() => {
-      if (scrollBox.scrollHeight <= scrollBox.clientHeight) return;
+    track.appendChild(set1);
+    track.appendChild(set2);
 
-      if (pauseTimer > 0) {
-        pauseTimer--;
-        return;
+    // 고정 영역 렌더링
+    fixedBox.appendChild(buildContent(FIXED_SECTIONS));
+
+    // 위로만 일정 속도로 무한 스크롤
+    let offset = 0;
+    const speed = 0.55; // 속도 조절 (숫자를 키우면 빨라지고 줄이면 느려짐)
+
+    function animate() {
+      const singleHeight = set1.offsetHeight;
+      if (singleHeight > 0) {
+        offset += speed;
+        if (offset >= singleHeight) {
+          offset -= singleHeight;
+        }
+        track.style.transform = `translateY(-${offset}px)`;
       }
+      requestAnimationFrame(animate);
+    }
 
-      scrollBox.scrollTop += direction * 1; // 스크롤 속도 (1이 부드러운 편)
-
-      if (scrollBox.scrollTop + scrollBox.clientHeight >= scrollBox.scrollHeight - 1) {
-        direction = -1;
-        pauseTimer = 45; // 끝에서 잠깐 멈춤
-      } else if (scrollBox.scrollTop <= 0) {
-        direction = 1;
-        pauseTimer = 45; // 맨 위에서 잠깐 멈춤
-      }
-    }, 35);
+    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
